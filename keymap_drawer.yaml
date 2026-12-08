@@ -1,0 +1,154 @@
+# Configuration de keymap-drawer pour scripts/draw.sh.
+#
+# Le keymap est lu sans keys_fr_swiss_mac.h (voir draw.sh) : les noms FR_*
+# arrivent tels quels et sont traduits ici en ce que produit macOS avec la
+# disposition « Suisse romand ». Un nouveau FR_* dans le keymap s'affiche
+# « FR XXX » tant qu'il n'a pas sa ligne ci-dessous.
+
+parse_config:
+  trans_legend: ''
+
+  # Noms courts sur les touches &mo (les titres gardent le display-name).
+  layer_legend_map:
+    Navigation: Nav
+    Symbols: Sym
+    Function: Fn
+    Adjust: Adj
+
+  zmk_keycode_map:
+    # Lettres et chiffres
+    FR_A: A
+    FR_B: B
+    FR_C: C
+    FR_D: D
+    FR_E: E
+    FR_F: F
+    FR_G: G
+    FR_H: H
+    FR_I: I
+    FR_J: J
+    FR_K: K
+    FR_L: L
+    FR_M: M
+    FR_N: N
+    FR_O: O
+    FR_P: P
+    FR_Q: Q
+    FR_R: R
+    FR_S: S
+    FR_T: T
+    FR_U: U
+    FR_V: V
+    FR_W: W
+    FR_X: X
+    FR_Y: Y
+    FR_Z: Z
+    FR_N0: '0'
+    FR_N1: '1'
+    FR_N2: '2'
+    FR_N3: '3'
+    FR_N4: '4'
+    FR_N5: '5'
+    FR_N6: '6'
+    FR_N7: '7'
+    FR_N8: '8'
+    FR_N9: '9'
+
+    # Accents et symboles
+    FR_E_ACUTE: é
+    FR_E_GRAVE: è
+    FR_A_GRAVE: à
+    FR_C_CEDILLA: ç
+    FR_AMPS: '&'
+    FR_APOS: "'"
+    FR_AT: '@'
+    FR_BSLH: '\'
+    FR_COLON: ':'
+    FR_COMMA: ','
+    FR_DLLR: '$'
+    FR_DOT: '.'
+    FR_DQT: '"'
+    FR_EQUAL: '='
+    FR_EXCL: '!'
+    FR_FSLH: /
+    FR_GT: '>'
+    FR_HASH: '#'
+    FR_LBKT: '['
+    FR_LBRC: '{'
+    FR_LPAR: (
+    FR_LT: <
+    FR_MINUS: '-'
+    FR_PIPE: '|'
+    FR_PLUS: +
+    FR_PRCNT: '%'
+    FR_QMARK: '?'
+    FR_RBKT: ']'
+    FR_RBRC: '}'
+    FR_RPAR: )
+    FR_SEMI: ;
+    FR_STAR: '*'
+    FR_UNDER: _
+
+    # Modificateurs et touches spéciales, en symboles macOS
+    LGUI: ⌘
+    RGUI: ⌘
+    LALT: ⌥
+    RALT: ⌥
+    LCTRL: ⌃
+    RCTRL: ⌃
+    LSHFT: ⇧
+    RSHFT: ⇧
+    CAPS: ⇪
+    TAB: ⇥
+    BSPC: ⌫
+    DEL: ⌦
+    RET: ⏎
+    SPACE: ␣
+    ESC: Esc
+    INS: Ins
+    UP: ↑
+    DOWN: ↓
+    LEFT: ←
+    RIGHT: →
+    HOME: ⇱
+    END: ⇲
+    PG_UP: ⇞
+    PG_DN: ⇟
+    PSCRN: PrtSc
+    SLCK: ScrLk
+    C_VOL_UP: Vol+
+    C_VOL_DN: Vol−
+    C_MUTE: Mute
+    C_PREV: ⏮
+    C_NEXT: ⏭
+    C_PP: ⏯
+    C_PAUSE: Pause
+
+  # Touches mortes sur macOS : coloriées à part (style plus bas).
+  raw_binding_map:
+    '&kp FR_GRAVE': {t: '`', type: dead}
+    '&kp FR_TILDE': {t: '~', type: dead}
+    '&kp FR_CARET': {t: '^', type: dead}
+    '&kp FR_UMLAUT': {t: ¨, type: dead}
+    '&bootloader': Boot
+    '&studio_unlock': Studio
+    '&bt BT_CLR': BT clear
+    '&bt BT_SEL 0': BT 1
+    '&bt BT_SEL 1': BT 2
+    '&bt BT_SEL 2': BT 3
+    '&bt BT_SEL 3': BT 4
+    '&bt BT_SEL 4': BT 5
+    '&rgb_ug RGB_ON': RGB on
+    '&rgb_ug RGB_OFF': RGB off
+    '&rgb_ug RGB_HUI': Hue+
+    '&rgb_ug RGB_HUD': Hue−
+    '&rgb_ug RGB_SAI': Sat+
+    '&rgb_ug RGB_SAD': Sat−
+    '&rgb_ug RGB_BRI': Bri+
+    '&rgb_ug RGB_BRD': Bri−
+    '&rgb_ug RGB_EFF': Effet+
+    '&rgb_ug RGB_EFR': Effet−
+
+draw_config:
+  svg_extra_style: |
+    rect.dead { fill: #fde4c4; }

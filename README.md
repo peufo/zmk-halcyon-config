@@ -1,5 +1,11 @@
 # Official Splitkb.com Halcyon ZMK config
 
+## Keymap du Kyria
+
+![Keymap du Kyria](keymap.svg)
+
+Généré par `scripts/draw.sh` depuis [config/halcyon_kyria.keymap](config/halcyon_kyria.keymap) (traductions des touches dans [keymap_drawer.yaml](keymap_drawer.yaml)). Les touches orange sont des touches mortes sur macOS.
+
 This is the Splitkb Halcyon ZMK config repository. It allows for an external set of ZMK keymaps with or without Halcyon modules to be defined and compiled. If you want to add support to your existing keyboard, please look at the [porting guide](PORTING.md).
 
 ##### Table of Contents  

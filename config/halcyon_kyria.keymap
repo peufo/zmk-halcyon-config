@@ -4,6 +4,8 @@
  *
  * Les noms FR_* indiquent ce que macOS produit avec la disposition
  * « Suisse romand » (voir keys_fr_swiss_mac.h).
+ *
+ * Vue des couches : keymap.svg, régénéré par scripts/draw.sh.
  */
 
 #include <behaviors.dtsi>
@@ -38,11 +40,6 @@
 
         default_layer {
             display-name = "Default";
-// ---------------------------------------------------------------------------------------------------------------
-// |  TAB  |  Q   |  W  |  E  |  R  |   T   |                               |  Z  |  U  |  I  |  O  |  P  | BSPC |
-// |LC(ESC)|  A   |  S  |  D  |  F  |   G   |                               |  H  |  J  |  K  |  L  |  é  |RC(à) |
-// |  SHFT |  Y   |  X  |  C  |  V  |   B   |  è   | CAPS |   | FUNC |  ¨   |  N  |  M  |  ,  |  .  |  -  | SHFT |
-//                      | ADJ | GUI |  ALT  | GUI  | NAV  |   | SYM  | SPC  |RA(ENT)| GUI | ALT |
             bindings = <
 &kp TAB       &kp FR_Q &kp FR_W &kp FR_E   &kp FR_R &kp FR_T                                                  &kp FR_Z &kp FR_U &kp FR_I     &kp FR_O   &kp FR_P        &kp BSPC
 &mt LCTRL ESC &kp FR_A &kp FR_S &kp FR_D   &kp FR_F &kp FR_G                                                  &kp FR_H &kp FR_J &kp FR_K     &kp FR_L   &kp FR_E_ACUTE  &mt RCTRL FR_A_GRAVE
@@ -56,11 +53,6 @@
 
         navigation_layer {
             display-name = "Navigation";
-// ------------------------------------------------------------------------------------------------------------
-// |     |     |     |     |     |     |                            | PG_UP | HOME | UP  | END | VOL_UP| DEL  |
-// |     | GUI | ALT | CTL | SHFT|     |                            | PG_DN | LEFT | DOWN| RGT | VOL_DN| INS  |
-// |     |     |     |     |     |     |     | SLCK |   |     |     | PAUSE | PREV | PLAY| NEXT| MUTE  | PSCRN|
-//                   |     |     |     |     |      |   |     |     |       |      |     |
             bindings = <
 &trans     &trans   &trans   &trans    &trans    &trans                                  &kp PG_UP   &kp HOME   &kp UP    &kp END    &kp C_VOL_UP &kp DEL
 &trans     &kp LGUI &kp LALT &kp LCTRL &kp LSHFT &trans                                  &kp PG_DN   &kp LEFT   &kp DOWN  &kp RIGHT  &kp C_VOL_DN &kp INS
@@ -75,11 +67,6 @@
         symbol_layer {
             display-name = "Symbols";
 // Touches mortes sur macOS : ` ~ ^ (taper Espace ensuite pour le signe seul).
-// -----------------------------------------------------------------------------------------------------
-// |  `  |  1  |  2  |  3  |  4  |  5  |                           |  6  |  7  |  8  |  9  |  0  |  =  |
-// |  ~  |  !  |  @  |  #  |  $  |  %  |                           |  ^  |  &  |  *  |  (  |  )  |  +  |
-// | "|" |  \  |  :  |  ;  |  ç  |  [  |  {  |  <  |   |  >  |  }  |  ]  |  _  |  '  |  "  |  /  |  ?  |
-//                   |     |     |     |     |     |   |     |     |     |     |     |
             bindings = <
 &kp FR_GRAVE &kp FR_N1   &kp FR_N2    &kp FR_N3   &kp FR_N4         &kp FR_N5                                             &kp FR_N6    &kp FR_N7    &kp FR_N8   &kp FR_N9   &kp FR_N0   &kp FR_EQUAL
 &kp FR_TILDE &kp FR_EXCL &kp FR_AT    &kp FR_HASH &kp FR_DLLR       &kp FR_PRCNT                                          &kp FR_CARET &kp FR_AMPS  &kp FR_STAR &kp FR_LPAR &kp FR_RPAR &kp FR_PLUS
@@ -93,11 +80,6 @@
 
         function_layer {
             display-name = "Function";
-// -----------------------------------------------------------------------------------------------------
-// |     | F9  | F10 | F11 | F12 |STDIO|                           |     |     |     |     |     |     |
-// |     | F5  | F6  | F7  | F8  |     |                           |     |RSHFT|RCTRL| LALT| RGUI|     |
-// |     | F1  | F2  | F3  | F4  |     |     |     |   |     |     |     |     |     |     |     |     |
-//                   |     |     |     |     |     |   |     |     |     |     |     |
             bindings = <
 &trans &kp F9 &kp F10 &kp F11 &kp F12 &studio_unlock                       &trans &trans    &trans    &trans   &trans   &trans
 &trans &kp F5 &kp F6  &kp F7  &kp F8  &trans                               &trans &kp RSHFT &kp RCTRL &kp LALT &kp RGUI &trans
@@ -111,11 +93,6 @@
 
         adjust_layer {
             display-name = "Adjust";
-// -----------------------------------------------------------------------------------------------------------------------
-// | BOOT|     |BTCLR| BT1 | BT2 | BT3 |                           |       |       |       |       |       |BOOT |
-// |     |     |     | BT4 | BT5 |     |                           | RGB_ON|RGB_HUI|RGB_SAI|RGB_BRI|RGB_EFF|     |
-// |     |     |     |     |     |     |     |     |   |     |     |RGB_OFF|RGB_HUD|RGB_SAD|RGB_BRD|RGB_EFR|     |
-//                   |     |     |     |     |     |   |     |     |       |       |       |
             bindings = <
 &bootloader &trans &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2                               &trans          &trans          &trans          &trans          &trans          &bootloader
 &trans      &trans &trans     &bt BT_SEL 3 &bt BT_SEL 4 &trans                                     &rgb_ug RGB_ON  &rgb_ug RGB_SAI &rgb_ug RGB_HUI &rgb_ug RGB_BRI &rgb_ug RGB_EFF &trans
