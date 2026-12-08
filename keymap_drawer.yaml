@@ -6,7 +6,8 @@
 # « FR XXX » tant qu'il n'a pas sa ligne ci-dessous.
 
 parse_config:
-  trans_legend: ''
+  # Les touches transparentes (type trans) reçoivent ensuite, dans draw.sh,
+  # la légende de la couche de base, affichée en gris.
 
   # Noms courts sur les touches &mo (les titres gardent le display-name).
   layer_legend_map:
@@ -154,3 +155,6 @@ parse_config:
 draw_config:
   svg_extra_style: |
     rect.dead { fill: #fde4c4; }
+    /* Touches héritées de la couche de base : en retrait. */
+    rect.trans { fill: #ffffff; stroke: #e4e6e8; }
+    text.trans { fill: #d2d5d8; }
