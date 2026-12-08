@@ -42,12 +42,12 @@
 // |  TAB  |  Q   |  W  |  E  |  R  |   T   |                               |  Z  |  U  |  I  |  O  |  P  | BSPC |
 // |LC(ESC)|  A   |  S  |  D  |  F  |   G   |                               |  H  |  J  |  K  |  L  |  é  |RC(à) |
 // |  SHFT |  Y   |  X  |  C  |  V  |   B   |  è   | CAPS |   | FUNC |  ¨   |  N  |  M  |  ,  |  .  |  -  | SHFT |
-//                      | ADJ | GUI |  ALT  | SPC  | NAV  |   | SYM  | SPC  | ENT | GUI | ALT |
+//                      | ADJ | GUI |  ALT  | GUI  | NAV  |   | SYM  | SPC  |RA(ENT)| GUI | ALT |
             bindings = <
 &kp TAB       &kp FR_Q &kp FR_W &kp FR_E   &kp FR_R &kp FR_T                                                  &kp FR_Z &kp FR_U &kp FR_I     &kp FR_O   &kp FR_P        &kp BSPC
 &mt LCTRL ESC &kp FR_A &kp FR_S &kp FR_D   &kp FR_F &kp FR_G                                                  &kp FR_H &kp FR_J &kp FR_K     &kp FR_L   &kp FR_E_ACUTE  &mt RCTRL FR_A_GRAVE
 &kp LSHFT     &kp FR_Y &kp FR_X &kp FR_C   &kp FR_V &kp FR_B &kp FR_E_GRAVE &kp CAPS  &mo FUNCTION &kp FR_UMLAUT &kp FR_N &kp FR_M &kp FR_COMMA &kp FR_DOT &kp FR_MINUS    &kp RSHFT
-                                &mo ADJUST &kp LGUI &kp LALT &kp SPACE      &mo NAV   &mo SYM      &kp SPACE     &kp RET  &kp RGUI &kp RALT
+                                &mo ADJUST &kp LGUI &kp LALT &kp LGUI       &mo NAV   &mo SYM      &kp SPACE     &mt RALT RET  &kp RGUI &kp RALT
 
 &kp RGUI &none &none &none &none                                                                                             &none &none &none &none &kp RGUI
             >;
