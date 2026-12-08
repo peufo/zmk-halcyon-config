@@ -4,10 +4,13 @@
 include:
   - board: halcyon_dongle//zmk
     shield: halcyon_kyria_dongle
+    artifact-name: kyria_dongle
     cmake-args: -DCONFIG_ZMK_STUDIO=y
     snippet: studio-rpc-usb-uart
   - board: halcyon_wireless//zmk
     shield: halcyon_kyria_left mod_battery_coincell mod_encoder_left
+    artifact-name: kyria_left
     cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
   - board: halcyon_wireless//zmk
     shield: halcyon_kyria_right mod_battery_coincell mod_encoder_right
+    artifact-name: kyria_right
