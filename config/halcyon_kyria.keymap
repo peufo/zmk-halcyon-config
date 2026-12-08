@@ -13,6 +13,19 @@
 #include <dt-bindings/zmk/ext_power.h>
 #include "keys_fr_swiss_mac.h"
 
+/*
+ * Le module déclare deux dispositions physiques nommées « Halcyon Kyria » :
+ * celle de 50 touches (sans modules) et celle de 60 (avec modules), qui est
+ * la bonne. Si la première est sélectionnée, ZMK remappe les touches par
+ * position x/y en ignorant la rotation : les pouces, empilés au même x/y,
+ * prennent tous la même touche. Studio les identifie par leur nom et ne peut
+ * pas choisir la seconde. On désactive donc la première : la seule restante
+ * devient la n° 0, et une sélection mémorisée tombe forcément juste.
+ */
+&splitkb_halcyon_kyria {
+    status = "disabled";
+};
+
 #define DEFAULT  0
 #define NAV      1
 #define SYM      2
