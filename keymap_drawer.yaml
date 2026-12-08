@@ -9,6 +9,19 @@ parse_config:
   # Les touches transparentes (type trans) reçoivent ensuite, dans draw.sh,
   # la légende de la couche de base, affichée en gris.
 
+  # Raccourcis du type LG(LS(X)) écrits à la macOS : ⌘⇧X.
+  modifier_fn_map:
+    left_ctrl: ⌃
+    right_ctrl: ⌃
+    left_shift: ⇧
+    right_shift: ⇧
+    left_alt: ⌥
+    right_alt: ⌥
+    left_gui: ⌘
+    right_gui: ⌘
+    keycode_combiner: '{mods}{key}'
+    mod_combiner: '{mod_1}{mod_2}'
+
   # Noms courts sur les touches &mo (les titres gardent le display-name).
   layer_legend_map:
     Navigation: Nav
