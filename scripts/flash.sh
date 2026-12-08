@@ -3,7 +3,9 @@
 #
 # Usage : scripts/flash.sh [dongle|left|right|all]...   (défaut : dongle)
 #
-#   1. Vérifie que le commit courant est poussé, propose de le pousser sinon.
+#   1. Prend le dernier commit poussé de la branche. Avertit seulement s'il
+#      reste des modifications non commitées ou des commits non poussés :
+#      le script ne commite ni ne pousse jamais.
 #   2. Attend la fin du build GitHub de ce commit.
 #   3. Télécharge les firmwares.
 #   4. Pour chaque cible, attend la carte en mode bootloader et y copie son .uf2.
@@ -36,25 +38,23 @@ for t in "$@"; do
     esac
 done
 
-# --- Commit poussé ? ------------------------------------------------------
+# --- Commit à flasher : le dernier poussé --------------------------------
 git fetch --quiet
 upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null) ||
     die "la branche courante n'a pas de branche distante."
+sha=$(git rev-parse "$upstream")
 
 if [ -n "$(git status --porcelain)" ]; then
     echo "Attention : des modifications ne sont pas commitées, elles ne seront pas dans le firmware."
-    ask "Continuer quand même ?" || exit 1
 fi
-
 read -r ahead behind < <(git rev-list --left-right --count "HEAD...$upstream")
-[ "$behind" -eq 0 ] || die "$behind commit(s) de retard sur $upstream : fais d'abord un git pull."
 if [ "$ahead" -gt 0 ]; then
-    git log --oneline "$upstream..HEAD"
-    ask "Pousser ce(s) $ahead commit(s) sur $upstream ?" || exit 1
-    git push --quiet
+    echo "Attention : $ahead commit(s) pas encore poussé(s), ils ne seront pas dans le firmware."
 fi
-
-sha=$(git rev-parse HEAD)
+if [ "$behind" -gt 0 ]; then
+    echo "Attention : $upstream a $behind commit(s) que tu n'as pas en local, ils seront dans le firmware."
+fi
+echo "Firmware de $upstream : $(git log -1 --format='%h %s' "$sha")"
 
 # Dépôt GitHub du remote suivi, passé à gh : sur un fork, gh ne le devine pas.
 remote_url=$(git remote get-url "${upstream%%/*}")
@@ -106,21 +106,28 @@ for t in "${targets[@]}"; do
     echo "En attente d'une carte en mode bootloader…"
     until vol=$(uf2_volume); do sleep 1; done
 
-    board=$(grep -i '^Board-ID' "$vol/INFO_UF2.TXT" || true)
+    board=$(grep -i '^Board-ID' "$vol/INFO_UF2.TXT" | tr -d '\r' || true)
     ask "Copier kyria_$t.uf2 sur « $(basename "$vol") » (${board:-Board-ID inconnu}) ?" ||
         die "flash de $t annulé."
 
-    # La carte redémarre pendant la copie : cp peut alors signaler une erreur.
-    # La réussite se lit à la disparition du volume.
-    cp -X "$fw" "$vol/" 2>/dev/null || true
+    # La carte redémarre dès la fin de l'écriture : cp peut alors signaler une
+    # erreur d'entrée-sortie alors que le flash a réussi. On affiche l'erreur
+    # au lieu de la taire, et on exige que le volume disparaisse.
+    cp_err=""
+    cp -X "$fw" "$vol/" 2>"$dir/cp.err" || cp_err=$(cat "$dir/cp.err")
     for _ in $(seq 30); do
         [ -d "$vol" ] || break
         sleep 1
     done
     if [ -d "$vol" ]; then
-        die "« $vol » est toujours monté : la copie a sans doute échoué."
+        die "« $vol » est toujours monté : la copie a échoué. ${cp_err:-}"
     fi
-    echo "$t flashé."
+    if [ -n "$cp_err" ]; then
+        echo "Attention : cp a signalé : $cp_err"
+        echo "La carte a redémarré, mais vérifie que le nouveau firmware est bien actif."
+    else
+        echo "$t flashé."
+    fi
 done
 
 echo
