@@ -88,6 +88,8 @@ parse_config:
     FR_SEMI: ;
     FR_STAR: '*'
     FR_UNDER: _
+    FR_LGUIL: «
+    FR_RGUIL: »
 
     # Modificateurs et touches spéciales, en symboles macOS
     LGUI: ⌘

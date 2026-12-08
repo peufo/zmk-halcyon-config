@@ -66,12 +66,17 @@
 
         symbol_layer {
             display-name = "Symbols";
-// Touches mortes sur macOS : ` ~ ^ (taper Espace ensuite pour le signe seul).
+// Chaque colonne reprend une touche de la rangée des chiffres du clavier
+// suisse romand macOS : chiffre en haut, Maj+chiffre au milieu, Option+chiffre
+// en bas quand il donne un symbole utile (# [ ] | { }). Les colonnes
+// extérieures suivent les touches à droite du 0 : ' ? et ^ `.
+// ; et : n'y sont pas : Maj+, et Maj+. sur la couche de base.
+// Touches mortes sur macOS : ^ ` ~ (taper Espace ensuite pour le signe seul).
             bindings = <
-&kp FR_GRAVE &kp FR_N1   &kp FR_N2    &kp FR_N3   &kp FR_N4         &kp FR_N5                                             &kp FR_N6    &kp FR_N7    &kp FR_N8   &kp FR_N9   &kp FR_N0   &kp FR_EQUAL
-&kp FR_TILDE &kp FR_EXCL &kp FR_AT    &kp FR_HASH &kp FR_DLLR       &kp FR_PRCNT                                          &kp FR_CARET &kp FR_AMPS  &kp FR_STAR &kp FR_LPAR &kp FR_RPAR &kp FR_PLUS
-&kp FR_PIPE  &kp FR_BSLH &kp FR_COLON &kp FR_SEMI &kp FR_C_CEDILLA  &kp FR_LBKT  &kp FR_LBRC &kp FR_LT   &kp FR_GT &kp FR_RBRC &kp FR_RBKT  &kp FR_UNDER &kp FR_APOS &kp FR_DQT  &kp FR_FSLH &kp FR_QMARK
-                                          &trans      &trans            &trans       &trans      &trans      &trans    &trans      &trans       &trans       &trans
+&kp FR_CARET &kp FR_N1    &kp FR_N2  &kp FR_N3   &kp FR_N4         &kp FR_N5                                                &kp FR_N6   &kp FR_N7    &kp FR_N8   &kp FR_N9   &kp FR_N0    &kp FR_APOS
+&kp FR_GRAVE &kp FR_PLUS  &kp FR_DQT &kp FR_STAR &kp FR_C_CEDILLA  &kp FR_PRCNT                                             &kp FR_AMPS &kp FR_FSLH  &kp FR_LPAR &kp FR_RPAR &kp FR_EQUAL &kp FR_QMARK
+&kp FR_UNDER &kp FR_TILDE &kp FR_AT  &kp FR_HASH &kp FR_DLLR       &kp FR_LBKT  &kp FR_LGUIL &kp FR_LT   &kp FR_GT &kp FR_RGUIL &kp FR_RBKT &kp FR_PIPE  &kp FR_LBRC &kp FR_RBRC &kp FR_BSLH  &kp FR_EXCL
+                                         &trans      &trans            &trans       &trans       &trans      &trans    &trans       &trans      &trans       &trans
 
 &trans &trans &trans &trans &trans                                                                                                            &trans &trans &trans &trans &trans
             >;

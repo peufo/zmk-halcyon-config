@@ -63,3 +63,9 @@
 #define FR_SECTION (NON_US_BSLH)
 #undef FR_DEGREE
 #define FR_DEGREE (LS(NON_US_BSLH))
+
+/* Guillemets : absents de la disposition Windows, donc de zmk-locales. */
+#define FR_LEFT_GUILLEMET (LA(COMMA))       /* « : Option+, */
+#define FR_LGUIL (FR_LEFT_GUILLEMET)
+#define FR_RIGHT_GUILLEMET (LA(LS(COMMA)))  /* » : Option+Maj+, */
+#define FR_RGUIL (FR_RIGHT_GUILLEMET)
