@@ -56,23 +56,28 @@ fi
 
 sha=$(git rev-parse HEAD)
 
+# Dépôt GitHub du remote suivi, passé à gh : sur un fork, gh ne le devine pas.
+remote_url=$(git remote get-url "${upstream%%/*}")
+repo=$(sed -E 's#^(git@|ssh://git@|https://)github\.com[:/]##; s#\.git$##' <<<"$remote_url")
+[[ $repo == */* ]] || die "dépôt GitHub introuvable dans « $remote_url »."
+
 # --- Build ----------------------------------------------------------------
 echo "Recherche du build pour ${sha:0:7}…"
 run_id=""
 for _ in $(seq 60); do
-    run_id=$(gh run list --workflow "$WORKFLOW" --commit "$sha" --limit 1 \
+    run_id=$(gh run list -R "$repo" --workflow "$WORKFLOW" --commit "$sha" --limit 1 \
         --json databaseId --jq '.[0].databaseId // empty')
     [ -n "$run_id" ] && break
     sleep 2
 done
 [ -n "$run_id" ] || die "aucun build trouvé pour ${sha:0:7} après 2 minutes."
 
-gh run watch "$run_id" --exit-status --compact --interval 10 ||
-    die "le build a échoué. Détails : gh run view $run_id --log-failed"
+gh run watch -R "$repo" "$run_id" --exit-status --compact --interval 10 ||
+    die "le build a échoué. Détails : gh run view -R $repo $run_id --log-failed"
 
 dir=$(mktemp -d -t kyria-firmware)
 trap 'rm -rf "$dir"' EXIT
-gh run download "$run_id" --dir "$dir"
+gh run download -R "$repo" "$run_id" --dir "$dir"
 
 # --- Flash ----------------------------------------------------------------
 uf2_volume() { # affiche le premier volume UF2 monté, s'il y en a un
