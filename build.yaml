@@ -1,5 +1,5 @@
 # Halcyon Kyria rev4 : dongle central (ZMK Studio), moitiés sur pile bouton,
-# un encodeur sur chaque moitié.
+# sans module.
 ---
 include:
   - board: halcyon_dongle//zmk
@@ -8,9 +8,9 @@ include:
     cmake-args: -DCONFIG_ZMK_STUDIO=y
     snippet: studio-rpc-usb-uart
   - board: halcyon_wireless//zmk
-    shield: halcyon_kyria_left mod_battery_coincell mod_encoder_left
+    shield: halcyon_kyria_left mod_battery_coincell
     artifact-name: kyria_left
     cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
   - board: halcyon_wireless//zmk
-    shield: halcyon_kyria_right mod_battery_coincell mod_encoder_right
+    shield: halcyon_kyria_right mod_battery_coincell
     artifact-name: kyria_right
