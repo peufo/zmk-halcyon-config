@@ -50,19 +50,20 @@
 #undef FR_BROKEN_BAR
 
 /*
- * Touche à gauche de 1 et touche à gauche de Y. CLDR macOS les donne
- * permutées par rapport à Windows, comme sur les claviers ISO d'Apple.
- * Si < produit § sur ta machine (type de clavier détecté comme ANSI),
- * inverse GRAVE et NON_US_BSLH dans ces quatre lignes.
+ * Touche à gauche de 1 et touche à gauche de Y. macOS détecte le Kyria comme
+ * un clavier ANSI (type 40 dans com.apple.keyboardtype) : < > sont sur
+ * NON_US_BSLH et § ° sur GRAVE, comme sous Windows. Si < produit § sur une
+ * machine qui le détecte comme ISO (type 41), inverse GRAVE et NON_US_BSLH
+ * dans ces quatre lignes.
  */
 #undef FR_LESS_THAN
-#define FR_LESS_THAN (GRAVE)
+#define FR_LESS_THAN (NON_US_BSLH)
 #undef FR_GREATER_THAN
-#define FR_GREATER_THAN (LS(GRAVE))
+#define FR_GREATER_THAN (LS(NON_US_BSLH))
 #undef FR_SECTION
-#define FR_SECTION (NON_US_BSLH)
+#define FR_SECTION (GRAVE)
 #undef FR_DEGREE
-#define FR_DEGREE (LS(NON_US_BSLH))
+#define FR_DEGREE (LS(GRAVE))
 
 /* Guillemets : absents de la disposition Windows, donc de zmk-locales. */
 #define FR_LEFT_GUILLEMET (LA(COMMA))       /* « : Option+, */
